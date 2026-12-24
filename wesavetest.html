@@ -1,0 +1,20 @@
+<!-- WeSave logo (images/wesavelogo.png): login screen, header, More drawer, iPhone home-screen icon. Paste once, just before </body>. -->
+<style id="wlogo-css">
+.lg{display:block;flex:none;width:34px;height:34px;object-fit:contain;border-radius:22%;-webkit-user-select:none;user-select:none;pointer-events:none}
+.login-card>.lg{width:72px;height:72px;margin:0 auto 10px}
+.brand{gap:8px}
+#dialog.mobile-drawer .dialog-head h3{gap:8px}
+#dialog.mobile-drawer .lg{width:30px;height:30px}
+@media(max-width:340px){.brand .lg{width:30px;height:30px}.brand{gap:6px}}
+</style>
+<script id="wlogo-js">
+(function(){
+var SRC='images/wesavelogo.png';
+function mk(){var i=new Image();i.className='lg';i.alt='';i.decoding='async';i.setAttribute('aria-hidden','true');i.onerror=function(){if(i.parentNode)i.parentNode.removeChild(i)};i.src=SRC;return i}
+function put(h){if(!h||h.querySelector(':scope>.lg'))return;var w=h.querySelector(':scope>.wm');h.insertBefore(mk(),w||h.firstChild)}
+function run(){put(document.querySelector('#loginScreen .login-card'));put(document.querySelector('#app .header .brand'));var t=document.getElementById('dialogTitle');if(t&&t.querySelector(':scope>.wm'))put(t)}
+function init(){if(!document.querySelector('link[rel=apple-touch-icon]')){var l=document.createElement('link');l.rel='apple-touch-icon';l.href=SRC;document.head.appendChild(l)}
+run();var t=document.getElementById('dialogTitle');if(t)new MutationObserver(run).observe(t,{childList:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
